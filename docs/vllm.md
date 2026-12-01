@@ -2,6 +2,17 @@
 
 服务端接口参考 vLLM 0.20.0，示例选用 Qwen2.5-1.5B-Instruct。使用可用的 Linux GPU、可容纳模型和 KV cache 的显存，以及可访问的模型权重。客户端仅需 Python 3.11+ 与仓库的 requirements.txt。仓库内已保存的是 CPU 实测，以下为待执行的 GPU 实验协议。[vLLM 服务参数](https://docs.vllm.ai/en/v0.20.0/cli/serve/) · [流式 completion 协议](https://docs.vllm.ai/en/v0.20.0/serving/openai_compatible_server/)
 
+## 在 Slurm 集群上一次提交两档预算
+
+在登录节点准备好客户端依赖、vLLM 环境和完整的模型快照，使计算节点能从共享文件系统读取它们。先激活该环境，再从仓库根目录提交。示例使用单卡 debug 队列、4 个 CPU 核和 50 分钟时限；模型路径和 revision 替换为实际值。
+
+```bash
+python jobs/single_gpu.py /path/to/model --revision MODEL_COMMIT --plan
+sbatch jobs/single_gpu.py /path/to/model --revision MODEL_COMMIT
+```
+
+第一条只打印两组服务端与探针命令。第二条在同一次 GPU 分配中依次运行 512 和 2048 两档预算。权重从本地读取，服务只监听计算节点的回环地址。每次先核对服务返回的模型名，再开始预热和采集。结果写入 `runs/slurm-作业号/`，其中 `environment.json` 记录 GPU 型号、模型 revision 和软件版本，两份服务端日志用于排查启动失败。需要反转运行顺序时追加 `--budgets 2048 512`。
+
 ## 1. 固定服务配置
 
 在 vLLM 服务端环境运行。示例使用同机客户端，关闭 prefix caching，避免重复输入跨轮复用。记录 GPU 型号、驱动、vLLM 版本、模型 revision 和实际启动参数。两档服务顺序使用同一张空闲 GPU，重复整组实验时可以交替启动顺序。
