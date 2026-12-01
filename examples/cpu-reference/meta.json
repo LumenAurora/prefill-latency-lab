@@ -1,0 +1,22 @@
+{
+  "command": "cpu",
+  "a_in": 128,
+  "a_out": 64,
+  "short": 128,
+  "long": 1024,
+  "b_out": 32,
+  "trigger": 16,
+  "seed": 42,
+  "repeats": 7,
+  "budgets": [
+    128,
+    1024
+  ],
+  "python": "3.13.12",
+  "system": "Windows",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "schema": 1,
+  "torch": "2.12.0+cpu",
+  "matplotlib": "3.10.9",
+  "torch_threads": 1
+}

@@ -1,0 +1,7 @@
+backend,budget,case,total,valid,errors,peak_ms,b_ttft_ms
+cpu-reference,128,alone,7,7,0,0.1828000000000003,
+cpu-reference,128,long,7,7,0,2.713700000000001,15.8022
+cpu-reference,128,short,7,7,0,1.0365000000000002,1.3717000000000001
+cpu-reference,1024,alone,7,7,0,0.17580000000000018,
+cpu-reference,1024,long,7,7,0,23.2477,23.8467
+cpu-reference,1024,short,7,7,0,1.0671000000000004,1.0656000000000003
